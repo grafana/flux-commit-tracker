@@ -141,7 +141,7 @@ func (cli CLI) run(handler slog.Handler) error {
 	}
 
 	err = otelruntime.Start(
-		otelruntime.WithMinimumReadMemStatsInterval(15 * time.Second),
+		otelruntime.WithMinimumRefreshInterval(15 * time.Second),
 	)
 	if err != nil {
 		finalLogrLogger.Error(err, "Failed to start Go runtime metrics")
